@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>구성 관리 - 통합 문서</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="sheet.css">
+  <script src="sheet-data.js" defer></script>
+  <script src="sheet.js" defer></script>
+</head>
+<body>
+  <header class="titlebar">
+    <span class="appmark" aria-hidden="true">▦</span>
+    <button data-action="save" class="quick-save" title="저장 (Ctrl+S)" aria-label="빠른 저장">▣</button>
+    <span class="title" id="documentTitle">구성 관리 - 통합 문서</span>
+    <span class="titlehint" id="saveState">이 브라우저에 저장</span>
+    <a href="./" class="theme-link">기본 화면</a>
+  </header>
+  <nav class="ribbon-tabs" aria-label="리본 메뉴">
+    <button class="file-tab" data-panel="file" aria-pressed="false">파일</button>
+    <button data-panel="home" class="active" aria-pressed="true">홈</button>
+    <button data-panel="data" aria-pressed="false">데이터</button>
+    <button data-panel="view" aria-pressed="false">보기</button>
+    <span class="ribbon-spacer"></span><span class="small-note">통합 문서</span>
+  </nav>
+  <div class="ribbon">
+    <div class="ribbon-panel" id="panel-home">
+      <div class="ribbon-group"><div class="tools"><button data-action="new" class="large-tool"><b aria-hidden="true">▤</b>새 문서</button><button data-action="save" class="large-tool"><b aria-hidden="true">▣</b>저장</button><button data-action="duplicate" class="large-tool"><b aria-hidden="true">▥</b>복제</button></div><span>문서</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="copy">선택 목록 복사</button><button data-action="csv">CSV 내보내기</button></div><span>클립보드</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="export">현재 덱 내보내기</button><button data-action="import">JSON 가져오기</button></div><span>파일</span></div>
+      <div class="ribbon-group filter-group"><div class="tools stack"><label class="search-label">찾기 <input id="search" type="search" placeholder="카드명 · 여신 · 카드 번호" aria-label="찾기"></label><label class="inline-check"><input id="onlySelected" type="checkbox"> 선택한 행만 표시</label></div><span>편집</span></div>
+      <div class="ribbon-group"><div class="tools"><button data-action="clear" class="large-tool"><b aria-hidden="true">⌫</b>선택 해제</button></div><span>선택</span></div>
+      <div class="ribbon-group counter-group"><div class="counter"><span>통상패 <strong id="normalCount">0 / 7</strong></span><span>비장패 <strong id="specialCount">0 / 3</strong></span></div><span>합계</span></div>
+    </div>
+    <div class="ribbon-panel" id="panel-file" hidden>
+      <div class="ribbon-group"><div class="tools"><button data-action="new" class="large-tool"><b aria-hidden="true">▤</b>새 문서</button><button data-action="save" class="large-tool"><b aria-hidden="true">▣</b>저장</button><button data-action="library" class="large-tool"><b aria-hidden="true">▥</b>열기</button></div><span>문서 관리</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="import">JSON 가져오기</button><button data-action="backup">전체 덱 백업</button></div><span>가져오기 및 백업</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="export">현재 덱 JSON</button><button data-action="csv">현재 덱 CSV</button></div><span>내보내기</span></div>
+      <p class="ribbon-help">같은 브라우저의 기본 화면과 저장 목록을 공유합니다.<br>저장하지 않은 변경은 페이지를 닫기 전에 저장하세요.</p>
+    </div>
+    <div class="ribbon-panel" id="panel-data" hidden>
+      <div class="ribbon-group"><div class="tools"><button data-action="catalog" class="large-tool"><b aria-hidden="true">▦</b>전체 목록</button><button data-action="build" class="large-tool"><b aria-hidden="true">▤</b>구성표</button></div><span>데이터</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="resetFilters">필터 지우기</button><button data-action="clear">선택 모두 해제</button></div><span>필터 및 선택</span></div>
+      <div class="ribbon-group"><div class="tools stack"><button data-action="import">JSON 가져오기</button><button data-action="backup">전체 백업</button></div><span>데이터 관리</span></div>
+      <p class="ribbon-help">A열의 체크박스로 카드를 선택합니다. 통상패 7장, 비장패 3장.<br>판본·모드·시즌은 기록용이며, 판본별 적법성은 자동 검증하지 않습니다.</p>
+    </div>
+    <div class="ribbon-panel" id="panel-view" hidden>
+      <div class="ribbon-group"><div class="tools stack"><label class="inline-check"><input id="gridLines" type="checkbox" checked> 눈금선</label><label class="inline-check"><input id="compactRows" type="checkbox" checked> 작은 행 높이</label></div><span>표시</span></div>
+      <div class="ribbon-group"><div class="tools"><button data-action="fullscreen" class="large-tool"><b aria-hidden="true">⛶</b>전체 화면</button><button data-action="zoomReset" class="large-tool"><b aria-hidden="true">100</b>기본 배율</button></div><span>확대 및 창</span></div>
+      <p class="ribbon-help">카드와 여신 이미지를 표시하거나 불러오지 않는 텍스트 화면입니다.<br>셀을 선택하면 수식 입력줄에서 내용을 확인할 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="formula-bar"><output id="cellAddress" aria-label="선택한 셀">B2</output><span class="formula-divider"></span><span class="fx" aria-hidden="true">ƒx</span><input id="formulaInput" aria-label="셀 내용" placeholder="셀을 선택하세요" readonly></div>
+  <main class="sheet-viewport" id="sheetViewport" tabindex="-1" aria-label="스프레드시트">
+    <table class="worksheet" id="worksheet" aria-label="구성표"></table>
+  </main>
+  <div class="sheet-tabs" role="tablist" aria-label="시트"><span class="sheet-nav" aria-hidden="true">‹ &nbsp; ›</span><button role="tab" data-sheet="build" aria-selected="true">구성표</button><button role="tab" data-sheet="library" aria-selected="false">저장 목록</button><button role="tab" data-sheet="catalog" aria-selected="false">카드 목록</button><button class="plus" data-action="new" aria-label="새 문서">＋</button><span class="tabs-fill"></span></div>
+  <footer class="statusbar"><span id="status" role="status">준비</span><span id="selectionStatus">통상패 0 / 7 · 비장패 0 / 3</span><div class="zoom"><button data-action="zoomOut" aria-label="축소">−</button><input id="zoom" type="range" min="75" max="125" step="5" value="100" aria-label="화면 배율"><button data-action="zoomIn" aria-label="확대">＋</button><output id="zoomValue">100%</output></div></footer>
+  <input id="importFile" type="file" accept=".json,application/json" hidden>
+</body>
+</html>
